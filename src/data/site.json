@@ -1,0 +1,31 @@
+{
+  "name": "Jacky Jimenez",
+  "title": "Feliz Cumpleaños Jacky",
+  "hero": {
+    "subtitle": "Eres Hábil, Completa y Capaz",
+    "imageAlt": "Jacky Jimenez Logo"
+  },
+  "letter": {
+    "heading": "Con mucho cariño",
+    "greeting": "Para mi querida Jacky,",
+    "paragraphs": [
+      "¡Feliz cumpleaños, mi amor!",
+      "Hoy quiero agradecerte por todos los momentos que compartimos juntos.",
+      "Admiro como eres y como ves la vida, me encanta como estas creciendo; tambien admiro la luz que transmites",
+      "Le agradezco a Dios por ponerte en mi camino. ¡Te amo con todo mi corazón!"
+    ]
+  },
+  "gallery": {
+    "heading": "Una persona muy especial",
+    "subtitle": "Celebrando tu alegría y la felicidad de estar juntos"
+  },
+  "footer": {
+    "message": "With love for Jacky Jimenez • Designed for Billy Mendieta"
+  },
+  "nav": [
+    { "label": "Inicio", "href": "#inicio" },
+    { "label": "Nuestra Carta", "href": "#carta" },
+    { "label": "Momentos", "href": "#momentos" },
+    { "label": "Sorpresas", "href": "#sorpresas" }
+  ]
+}

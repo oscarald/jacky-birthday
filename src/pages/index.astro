@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Letter from "../components/Letter.astro";
+import Gallery from "../components/Gallery.astro";
+import site from "../data/site.json";
+import gallery from "../data/gallery.json";
+---
+
+<Layout
+  title={site.title}
+  nav={site.nav}
+  footerMessage={site.footer.message}
+  siteName={site.name}
+>
+  <Hero
+    name={site.name}
+    subtitle={site.hero.subtitle}
+    imageAlt={site.hero.imageAlt}
+  />
+  <Letter
+    heading={site.letter.heading}
+    greeting={site.letter.greeting}
+    paragraphs={site.letter.paragraphs}
+  />
+  <Gallery
+    heading={site.gallery.heading}
+    subtitle={site.gallery.subtitle}
+    items={gallery}
+  />
+</Layout>

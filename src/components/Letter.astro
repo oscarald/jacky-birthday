@@ -1,0 +1,85 @@
+---
+export interface Props {
+  heading: string;
+  greeting: string;
+  paragraphs: string[];
+}
+---
+
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop relative" id="carta">
+  <div class="absolute inset-0 opacity-10 pointer-events-none"
+    style="background-image: url('https://images.unsplash.com/photo-1544816155-12df9643f363?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); background-size: cover; background-position: center;">
+  </div>
+  <div class="max-w-container-max mx-auto relative z-10 flex flex-col items-center">
+    <div class="text-center mb-16 fade-in-up">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-4 font-bold">{Astro.props.heading}</h2>
+      <div class="flex items-center justify-center gap-4">
+        <div class="h-px w-12 bg-primary-container/30"></div>
+        <div class="w-2 h-2 rounded-full bg-primary-container/50"></div>
+        <div class="h-px w-12 bg-primary-container/30"></div>
+      </div>
+    </div>
+    <div class="w-full max-w-2xl glass-panel rounded-2xl p-8 md:p-12 shadow-rose fade-in-up text-center relative overflow-hidden" id="envelope-container">
+      <button class="group relative z-20 flex flex-col items-center justify-center gap-4 mx-auto transition-transform duration-300 hover:scale-105" id="open-letter-btn">
+        <div class="w-24 h-24 rounded-full flex items-center justify-center shadow-rose text-white"
+          style="background: linear-gradient(135deg, #f8d8db 0%, #a6606b 100%);">
+          <span class="material-symbols-outlined text-5xl">mail</span>
+        </div>
+        <span class="font-label-sm text-label-sm text-primary tracking-widest uppercase group-hover:text-primary-container transition-colors">
+          Abrir Mensaje
+        </span>
+      </button>
+      <div class="hidden opacity-0 transform translate-y-8 transition-all duration-1000 ease-out pt-8" id="letter-content">
+        <div class="font-script text-4xl text-primary mb-6">{Astro.props.greeting}</div>
+        <div class="font-body-lg text-body-lg text-on-surface leading-relaxed text-left space-y-4">
+          {Astro.props.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="mt-8 flex justify-end">
+          <span class="material-symbols-outlined text-primary-container text-3xl animate-heartbeat" style="font-variation-settings: 'FILL' 1;">favorite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const openBtn = document.getElementById("open-letter-btn");
+  const letterContent = document.getElementById("letter-content");
+
+  if (openBtn && letterContent) {
+    openBtn.addEventListener("click", () => {
+      const rect = openBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement("div");
+        dot.textContent = ["✦", "✧", "♥", "•"][i % 4];
+        dot.style.cssText = `
+          position: fixed; z-index: 100; pointer-events: none;
+          font-size: ${10 + Math.random() * 16}px;
+          color: ${["#a6606b", "#f8d8db", "#8a4853", "#ffb2bc"][i % 4]};
+          left: ${cx}px; top: ${cy}px;
+          opacity: 1;
+          transform: translate(0, 0) rotate(0deg);
+          transition: all ${1.2 + Math.random() * 0.8}s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        `;
+        document.body.appendChild(dot);
+
+        requestAnimationFrame(() => {
+          dot.style.transform = `translate(${-120 + Math.random() * 240}px, ${-200 - Math.random() * 150}px) rotate(${Math.random() * 720}deg)`;
+          dot.style.opacity = "0";
+        });
+
+        setTimeout(() => dot.remove(), 2500);
+      }
+
+      openBtn.classList.add("hidden");
+      letterContent.classList.remove("hidden");
+      setTimeout(() => {
+        letterContent.style.opacity = "1";
+        letterContent.style.transform = "translateY(0)";
+      }, 50);
+    });
+  }
+</script>

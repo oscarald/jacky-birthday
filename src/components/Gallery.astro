@@ -1,0 +1,112 @@
+---
+export interface GalleryItem {
+  id: string;
+  title: string;
+  image: string;
+  alt: string;
+}
+
+export interface Props {
+  heading: string;
+  subtitle: string;
+  items: GalleryItem[];
+}
+---
+
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop bg-surface-container-low/50 relative" id="momentos">
+  <div class="absolute inset-0 opacity-10 pointer-events-none"
+    style="background-image: url('https://images.unsplash.com/photo-1544816155-12df9643f363?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); background-size: cover; background-position: center;">
+  </div>
+  <div class="max-w-container-max mx-auto relative z-10">
+    <div class="text-center mb-16 fade-in-up">
+      <h2 class="font-headline-lg text-headline-lg text-primary mb-4 font-bold">{Astro.props.heading}</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">{Astro.props.subtitle}</p>
+    </div>
+    <div class="relative max-w-5xl mx-auto glass-panel rounded-[2rem] p-4 md:p-8 shadow-rose-lg fade-in-up">
+      <button aria-label="Previous image" class="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-panel bg-white/60 shadow-rose flex items-center justify-center text-primary hover:text-primary-container hover:scale-110 transition-all" id="prev-slide">
+        <span class="material-symbols-outlined text-3xl">chevron_left</span>
+      </button>
+      <button aria-label="Next image" class="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-panel bg-white/60 shadow-rose flex items-center justify-center text-primary hover:text-primary-container hover:scale-110 transition-all" id="next-slide">
+        <span class="material-symbols-outlined text-3xl">chevron_right</span>
+      </button>
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-8 scrollbar-hide scroll-smooth pb-4 items-center" id="carousel-track">
+        {
+          Astro.props.items.map((item) => (
+            <div class="snap-center shrink-0 w-[280px] md:w-[400px] h-[350px] md:h-[450px]">
+              <div class="relative w-full h-full glass-panel border border-white/40 rounded-3xl overflow-hidden group shadow-rose cursor-pointer" data-lightbox-id={item.id}>
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  onerror={`this.src='${item.image}'`}
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                  <span class="text-white font-label-sm text-label-sm uppercase tracking-widest">{item.title}</span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="flex justify-center gap-3 mt-4 md:mt-8">
+        {
+          Astro.props.items.map((_, i) => (
+            <div class={`w-2.5 h-2.5 rounded-full shadow-rose transition-all ${i === 0 ? 'bg-primary' : 'bg-primary/30'}`}></div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox fixed inset-0 z-[60] bg-surface/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-12" id="lightbox">
+  <button class="absolute top-8 right-8 text-primary hover:text-primary-container transition-colors p-2 bg-white/50 rounded-full glass-panel" id="close-lightbox-btn">
+    <span class="material-symbols-outlined text-3xl">close</span>
+  </button>
+  <div class="max-w-5xl w-full h-full max-h-[80vh] relative shadow-rose-lg rounded-2xl overflow-hidden">
+    <div class="w-full h-full bg-cover bg-center transition-all duration-500" id="lightbox-img"></div>
+  </div>
+</div>
+
+<script>
+  const track = document.getElementById("carousel-track");
+  const prevBtn = document.getElementById("prev-slide");
+  const nextBtn = document.getElementById("next-slide");
+
+  if (track && prevBtn && nextBtn) {
+    const scrollAmount = window.innerWidth < 768 ? 280 + 16 : 400 + 32;
+    nextBtn.addEventListener("click", () => track.scrollBy({ left: scrollAmount, behavior: "smooth" }));
+    prevBtn.addEventListener("click", () => track.scrollBy({ left: -scrollAmount, behavior: "smooth" }));
+  }
+
+  const images = new Map();
+  document.querySelectorAll("[data-lightbox-id]").forEach((el) => {
+    const id = el.getAttribute("data-lightbox-id");
+    const img = el.querySelector("img");
+    if (id && img) {
+      images.set(id, img.src);
+      el.addEventListener("click", () => openLightbox(id));
+    }
+  });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const closeBtn = document.getElementById("close-lightbox-btn");
+
+  function openLightbox(imgId) {
+    const url = images.get(imgId);
+    if (url && lightbox && lightboxImg) {
+      lightboxImg.style.backgroundImage = `url('${url}')`;
+      lightbox.classList.add("active");
+    }
+  }
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove("active");
+    }
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+</script>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feliz Cumpleaños Jacky</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&amp;family=Playfair+Display:wght@400;700&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#ffb2bc",
+                        "on-primary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#ffd9dd",
+                        "surface": "#fff8f5",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#e1d8d4",
+                        "surface-tint": "#8c4b55",
+                        "tertiary-fixed-dim": "#d3c5ad",
+                        "outline": "#857374",
+                        "surface-bright": "#fff8f5",
+                        "secondary-fixed-dim": "#debfc2",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#70343e",
+                        "inverse-surface": "#34302c",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#fbdbde",
+                        "on-surface-variant": "#524345",
+                        "primary-container": "#a6606b",
+                        "on-tertiary-fixed": "#221b0b",
+                        "tertiary-fixed": "#f0e0c8",
+                        "tertiary-container": "#7f735f",
+                        "secondary-container": "#f8d8db",
+                        "tertiary": "#655b47",
+                        "background": "#fff8f5",
+                        "secondary": "#70585b",
+                        "inverse-on-surface": "#f8efea",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-low": "#fbf2ed",
+                        "on-surface": "#1e1b18",
+                        "on-primary-fixed": "#3a0915",
+                        "surface-container": "#f5ece7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#755d5f",
+                        "primary-fixed-dim": "#ffb2bc",
+                        "on-secondary-fixed-variant": "#574144",
+                        "on-background": "#1e1b18",
+                        "on-secondary-fixed": "#281719",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#efe6e2",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e9e1dc",
+                        "on-tertiary-fixed-variant": "#4f4533",
+                        "surface-variant": "#e9e1dc",
+                        "outline-variant": "#d7c1c3",
+                        "primary": "#8a4853"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-max": "1200px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "section-padding": "120px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Playfair Display"],
+                        "label-sm": ["Montserrat"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Montserrat"],
+                        "headline-md": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "script": ["Great Vibes", "cursive"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "300" }]
+                    },
+                    backgroundImage: {
+                        'rose-gradient': 'linear-gradient(135deg, #f8d8db 0%, #a6606b 100%)',
+                        'marble-texture': 'url("https://images.unsplash.com/photo-1544816155-12df9643f363?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80")'
+                    },
+                    boxShadow: {
+                        'rose': '0 8px 32px 0 rgba(183, 110, 121, 0.15)',
+                        'rose-lg': '0 12px 48px 0 rgba(183, 110, 121, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(183, 110, 121, 0.2);
+        }
+        
+        .text-gradient-rose {
+            background: linear-gradient(to right, #8a4853, #f8d8db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .letter-content {
+            transition: transform 0.8s ease-in-out, opacity 0.4s ease-in-out;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .envelope.open .letter-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .lightbox {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/40 backdrop-blur-xl dark:bg-surface/40 border-b border-white/20 shadow-rose">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+<!-- Mobile Menu Icon (Leading) -->
+<button aria-label="Menu" class="md:hidden text-primary dark:text-inverse-primary hover:scale-102 hover:text-primary transition-all duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<!-- Brand Logo -->
+<div class="font-script text-4xl text-primary bg-clip-text bg-gradient-to-r from-primary to-secondary-container truncate flex-1 text-center md:text-left">
+                Jacky Jimenez
+            </div>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary border-b-2 border-primary font-bold font-label-sm text-label-sm uppercase hover:scale-102 hover:text-primary transition-all duration-300" href="#inicio">Inicio</a>
+<a class="text-on-surface-variant font-medium font-label-sm text-label-sm uppercase hover:scale-102 hover:text-primary transition-all duration-300" href="#carta">Nuestra Carta</a>
+<a class="text-on-surface-variant font-medium font-label-sm text-label-sm uppercase hover:scale-102 hover:text-primary transition-all duration-300" href="#momentos">Momentos</a>
+<a class="text-on-surface-variant font-medium font-label-sm text-label-sm uppercase hover:scale-102 hover:text-primary transition-all duration-300" href="#sorpresas">Sorpresas</a>
+</nav>
+<!-- Trailing Icon -->
+<div class="text-primary dark:text-inverse-primary hidden md:block">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">celebration</span>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 px-margin-mobile md:px-margin-desktop overflow-hidden" id="inicio">
+<!-- Background Texture -->
+<div class="absolute inset-0 bg-marble-texture bg-cover bg-center opacity-30 mix-blend-multiply pointer-events-none" data-alt="A soft, luxurious pink marble texture with subtle rose gold veining. The texture is smooth and elegant, evoking a sense of high-end sophistication and calm. The lighting is diffused, highlighting the natural patterns of the stone without harsh reflections. This serves as a premium backdrop for a celebratory design."></div>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/50 to-surface pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto fade-in-up">
+<div class="mb-8 relative w-64 h-64 md:w-96 md:h-96 rounded-full glass-panel shadow-rose-lg flex items-center justify-center p-8 transform hover:scale-105 transition-transform duration-700">
+<img alt="Jacky Jimenez Logo" class="w-full h-full object-contain drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtaOorP96_ZUQ_CMz7R97rd2FEANPyWUb3r8Rq-R2fZqNn7XRtcm1QU6d6uVALPwlbCW3e21GJtZAmkwZSqRxO0_XRFAet5MGOKjSb5q-gPoVryxKbbhEXHAf3ATY1wOF4EtuVs7uP5M0sru4tyW57HhNk7ehorJMFFd6845CLVLydxx8fccZYX6xv1yMXMkgnw482TZZpjjAg39ona1KcfXv4Oiv7AWRlyQ_FlT1BU2gpslNjD02_JHi5fszcBBoat7L-UlQ_8IJ9"/>
+</div>
+<h1 class="font-script text-6xl md:text-8xl text-primary mb-6 animate-pulse" style="animation-duration: 3s;">
+                    ¡Feliz Cumpleaños, Jacky!
+                </h1>
+<div class="flex items-center justify-center gap-4 mb-8">
+<div class="h-px w-16 bg-gradient-to-r from-transparent to-primary-container"></div>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<div class="h-px w-16 bg-gradient-to-l from-transparent to-primary-container"></div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Un día especial dedicado a celebrar tu luz, tu gracia y todos los momentos hermosos que compartimos.
+                </p>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<a class="text-primary/60 hover:text-primary transition-colors" href="#carta">
+<span class="material-symbols-outlined text-4xl">expand_more</span>
+</a>
+</div>
+</section>
+<!-- Message Section (La Carta) -->
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop relative" id="carta">
+<div class="absolute inset-0 bg-marble-texture bg-cover bg-center opacity-10 pointer-events-none" data-alt="Subtle pink marble background texture, providing a cohesive luxury feel. Very faint rose gold accents. Soft, diffused lighting, perfect for reading text overlaid on top."></div>
+<div class="max-w-container-max mx-auto relative z-10 flex flex-col items-center">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4 font-bold">Nuestra Carta</h2>
+<div class="flex items-center justify-center gap-4">
+<div class="h-px w-12 bg-primary-container/30"></div>
+<div class="w-2 h-2 rounded-full bg-primary-container/50"></div>
+<div class="h-px w-12 bg-primary-container/30"></div>
+</div>
+</div>
+<div class="w-full max-w-2xl glass-panel rounded-2xl p-8 md:p-12 shadow-rose fade-in-up text-center relative overflow-hidden" id="envelope-container">
+<!-- Interactive Envelope Button -->
+<button class="group relative z-20 flex flex-col items-center justify-center gap-4 mx-auto transition-transform duration-300 hover:scale-105" id="open-letter-btn">
+<div class="w-24 h-24 rounded-full bg-rose-gradient flex items-center justify-center shadow-rose text-white">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 0;">mail</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary tracking-widest uppercase group-hover:text-primary-container transition-colors">Abrir Mensaje</span>
+</button>
+<!-- Letter Content (Hidden initially) -->
+<div class="hidden opacity-0 transform translate-y-8 transition-all duration-1000 ease-out pt-8" id="letter-content">
+<div class="font-script text-4xl text-primary mb-6">Para mi querida Jacky,</div>
+<div class="font-body-lg text-body-lg text-on-surface leading-relaxed text-left space-y-4">
+<p>Aquí irá mi mensaje personalizado expresando todo lo que te quiero...</p>
+<p>Cada momento a tu lado es un tesoro. Que este nuevo año de vida te traiga tanta alegría como la que tú le das a mi mundo. Eres mi inspiración, mi alegría y mi mayor celebración.</p>
+<p>Con todo mi amor, hoy y siempre.</p>
+</div>
+<div class="mt-8 flex justify-end">
+<span class="material-symbols-outlined text-primary-container text-3xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Section (Momentos Juntos) -->
+<section class="py-section-padding px-margin-mobile md:px-margin-desktop bg-surface-container-low/50 relative" id="momentos">
+<div class="absolute inset-0 bg-marble-texture bg-cover bg-center opacity-10 pointer-events-none"></div>
+<div class="max-w-container-max mx-auto relative z-10">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4 font-bold">Momentos Juntos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">
+                        Coleccionando instantes preciosos, capturados en el tiempo.
+                    </p>
+</div>
+<!-- Carousel -->
+<div class="relative max-w-5xl mx-auto glass-panel rounded-[2rem] p-4 md:p-8 shadow-rose-lg fade-in-up">
+<!-- Navigation Arrows -->
+<button aria-label="Previous image" class="absolute left-2 md:-left-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-panel bg-white/60 shadow-rose flex items-center justify-center text-primary hover:text-primary-container hover:scale-110 transition-all" id="prev-slide">
+<span class="material-symbols-outlined text-3xl">chevron_left</span>
+</button>
+<button aria-label="Next image" class="absolute right-2 md:-right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full glass-panel bg-white/60 shadow-rose flex items-center justify-center text-primary hover:text-primary-container hover:scale-110 transition-all" id="next-slide">
+<span class="material-symbols-outlined text-3xl">chevron_right</span>
+</button>
+<!-- Carousel Track -->
+<div class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-8 scrollbar-hide scroll-smooth pb-4 items-center" id="carousel-track">
+<!-- Item 1 -->
+<div class="snap-center shrink-0 w-[280px] md:w-[400px] h-[350px] md:h-[450px]">
+<div class="w-full h-full glass-panel border border-white/40 rounded-3xl overflow-hidden group shadow-rose cursor-pointer relative" onclick="openLightbox('img1')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A beautifully styled romantic dinner setup with rose gold accents..." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCBJk-vRPcQJEIlZdY-aN2vWTGKLW4F9WGxE6Plq5aGeOrqd-13kUZH-9BhnMEG--xjFgW1Ep_0QxBwVKC8DV-qqJvNtHQxGB0Fp9is2Khm7cjitNZexdv-FeXDMaN9BV4w7QVvr2B13DjbUIp85popqh0XGWpSMYQ5aK-p1A6qktdCNvASeTWQiEgJHStkQOB-cRGxjzgrhupKwzYQnz5U7Bbda6CdFbsIfgkgxw7GikTELHCfISIF1ErxL6KFZs8QZhE1rjscgsqn')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-label-sm text-label-sm uppercase tracking-widest">Brindis Especial</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="snap-center shrink-0 w-[280px] md:w-[400px] h-[350px] md:h-[450px]">
+<div class="w-full h-full glass-panel border border-white/40 rounded-3xl overflow-hidden group shadow-rose cursor-pointer relative" onclick="openLightbox('img2')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A close-up of a luxurious bouquet of pink and white peonies..." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnaqpli3znzLpxVZMecL3ONizCwuZ68Nn-bOmxAjyQb59ZWIuHZW2LTxd3vr0ioe4EkH5roOl2jhumL1xqIIDsDfI4qy_BrVpdItDgL2fsjAjDDRfCMHfJo7hPFHxIcRKULmqnq6jtPMcrs_05Lbwiadfshsbi8Jw_XOK22EHJ1KAh16v38NvtXWw-EtwXYcRe0OZLycnjICDl5VdoCAxfgdkiPLsmNs8IJOKRfg6JXpTLWBB9XzdhCVFsmPj676KvoaaWLVMpxPNd')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-label-sm text-label-sm uppercase tracking-widest">Detalles</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="snap-center shrink-0 w-[280px] md:w-[400px] h-[350px] md:h-[450px]">
+<div class="w-full h-full glass-panel border border-white/40 rounded-3xl overflow-hidden group shadow-rose cursor-pointer relative" onclick="openLightbox('img3')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Two glasses of champagne clinking together..." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRsykByjhat-KE0MrjPUA1TDmzQsxHg4oMLvVWtP36rnKm42_F_Uo8J8xiTppBbhyqed3X5Z9o31BzL8P_KH7oU7fiFP7K_ZJJbulX9unTwIgIJn7bU1OmngNtEpAT-Q7Zu8ykgv1-yGHTeZgkVtRqEjOz6FIkVonIKwhTo0nNIvpK0gzSMsuYFk5C6QjAZoocO-Nta610_0OjSPt7mVfOvJxWyWKYriu988Jr1HTY2gQVjhKRFpxp6kZTblP6dxwaMOtUg1LbIszL')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-label-sm text-label-sm uppercase tracking-widest">Celebración</span>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="snap-center shrink-0 w-[280px] md:w-[400px] h-[350px] md:h-[450px]">
+<div class="w-full h-full glass-panel border border-white/40 rounded-3xl overflow-hidden group shadow-rose cursor-pointer relative" onclick="openLightbox('img4')">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A beautifully decorated gift box wrapped in textured rose gold paper..." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4oeDh1o4kU04bI9HIJNiF4wrtJmRJpWCK8xBNSSFIyYWYPj2cWrwnQnlpw6sL1lv_FymjdtFEQ4mq9eu2gXq8NlS2iMK1TapWOvz9VvqBmrfspWMCKCcHhqKxdWLlkhvP0keEztRDRSEjRASAPFPcJU8NNrZT1UjotQEmoKTK_DQJqih9EB7_NKaWmNW6Is9M1K3fpj6U89ebAl3Ukrthd-4jKKw0Tm1S3oA4vO8UMDZ-nRPfxdU4bdmXl1O7jtuqbRfl8nxQ8jX6')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+<span class="text-white font-label-sm text-label-sm uppercase tracking-widest">Sorpresas</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dots -->
+<div class="flex justify-center gap-3 mt-4 md:mt-8">
+<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-rose transition-all"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/30 shadow-rose transition-all"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/30 shadow-rose transition-all"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-primary/30 shadow-rose transition-all"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Lightbox -->
+<div class="lightbox fixed inset-0 z-[60] bg-surface/90 backdrop-blur-xl flex items-center justify-center p-4 md:p-12" id="lightbox">
+<button class="absolute top-8 right-8 text-primary hover:text-primary-container transition-colors p-2 bg-white/50 rounded-full glass-panel" onclick="closeLightbox()">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+<div class="max-w-5xl w-full h-full max-h-[80vh] relative shadow-rose-lg rounded-2xl overflow-hidden">
+<div class="w-full h-full bg-cover bg-center transition-all duration-500" id="lightbox-img"></div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant/30 w-full py-12 flex flex-col items-center justify-center gap-6 w-full px-margin-mobile max-w-container-max mx-auto text-center fade-in-up">
+<div class="font-headline-md text-headline-md text-primary font-script text-3xl mb-2">Jacky Jimenez</div>
+<div class="flex gap-6 mb-4">
+<a class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors duration-300" href="#inicio">Inicio</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors duration-300" href="#carta">Nuestra Carta</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors duration-300" href="#momentos">Momentos</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm uppercase hover:text-primary transition-colors duration-300" href="#sorpresas">Sorpresas</a>
+</div>
+<p class="font-body-md text-body-md text-secondary dark:text-secondary-fixed-dim opacity-80 text-sm">
+            With love for Jacky Jimenez • Designed for Celebration
+        </p>
+</footer>
+<!-- Interactive Scripts -->
+<script>
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Envelope Logic
+        const openBtn = document.getElementById('open-letter-btn');
+        const letterContent = document.getElementById('letter-content');
+
+        if(openBtn && letterContent) {
+            openBtn.addEventListener('click', () => {
+                openBtn.classList.add('hidden');
+                letterContent.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity/transform
+                setTimeout(() => {
+                    letterContent.style.opacity = '1';
+                    letterContent.style.transform = 'translateY(0)';
+                }, 50);
+            });
+        }
+
+        // Carousel Logic
+        const track = document.getElementById('carousel-track');
+        const prevBtn = document.getElementById('prev-slide');
+        const nextBtn = document.getElementById('next-slide');
+
+        if (track && prevBtn && nextBtn) {
+            const scrollAmount = window.innerWidth < 768 ? 280 + 16 : 400 + 32; // image width + gap
+            
+            nextBtn.addEventListener('click', () => {
+                track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+        }
+        
+        // Lightbox Logic
+        const images = {
+            'img1': 'https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+            'img2': 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+            'img3': 'https://images.unsplash.com/photo-1464347744102-d1e422893bd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80',
+            'img4': 'https://images.unsplash.com/photo-1518049362265-d5b2a6467637?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80'
+        };
+        
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        
+        function openLightbox(imgId) {
+            if(images[imgId] && lightbox && lightboxImg) {
+                lightboxImg.style.backgroundImage = `url('${images[imgId]}')`;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling background
+            }
+        }
+        
+        function closeLightbox() {
+            if(lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = ''; // Restore scrolling
+            }
+        }
+        
+        // Close lightbox on escape key
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape') closeLightbox();
+        });
+
+    </script>
+</body></html>
